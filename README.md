@@ -15,7 +15,7 @@ Un simulador de combates Pokémon para el navegador, con 493 Pokémon y las regl
 
 🎄 *Proyecto de Navidad de 2026* 🎄
 
-### [▶ Jugar ahora](https://jorgeizarra.github.io/racha-70/)
+<a href="https://jorgeizarra.github.io/racha-70/"><img src="docs/jugar.svg" alt="Jugar ahora" height="60"></a>
 
 ![React 19](https://img.shields.io/badge/React-19-149eca) ![TypeScript](https://img.shields.io/badge/TypeScript-3178c6) ![Vite](https://img.shields.io/badge/Vite-8-7a3fe0) ![Sin servidor](https://img.shields.io/badge/sin_servidor-2f7d4a)
 
