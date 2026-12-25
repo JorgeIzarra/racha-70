@@ -1,33 +1,70 @@
+<div align="center">
+
+<img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/363.gif" alt="Spheal" height="42">
+<img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/471.gif" alt="Glaceon" height="68">
+<img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/225.gif" alt="Delibird" height="62">
+<img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/460.gif" alt="Abomasnow" height="92">
+<img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/478.gif" alt="Froslass" height="72">
+<img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/393.gif" alt="Piplup" height="48">
+
 # Racha 70
 
-Simulador de combates Pokémon por turnos para el navegador, con los 493 Pokémon de las cuatro primeras generaciones, las reglas de la 4.ª y todos al nivel 70.
+**Tres Pokémon al azar. Un rival tras otro. ¿Hasta dónde llega tu racha?**
 
-![Combate entre Infernape y Torterra con el menú de ataques abierto](docs/combate.png)
+Un simulador de combates Pokémon para el navegador, con 493 Pokémon y las reglas de la 4.ª generación.
 
-## Modos de juego
+🎄 *Proyecto de Navidad de 2026* 🎄
 
-**Racha.** Recibes tres Pokémon al azar. Cada vez que ganas, puedes cambiar uno de los tuyos por uno del rival, tu equipo se cura y llega otro entrenador. El rival se hace más fuerte cada 5 victorias, y justo entonces te desafía alguien famoso:
+### [▶ Jugar ahora](https://jorgeizarra.github.io/racha-70/)
 
-| Victorias | Rival |
-|---|---|
-| 5 y 10 | Un líder de gimnasio de Kanto, Johto o Sinnoh |
-| 15 y 20 | Un miembro del Alto Mando |
-| 25, 30, 35… | Lance, Cintia o Rojo |
+![React 19](https://img.shields.io/badge/React-19-149eca) ![TypeScript](https://img.shields.io/badge/TypeScript-3178c6) ![Vite](https://img.shields.io/badge/Vite-8-7a3fe0) ![Sin servidor](https://img.shields.io/badge/sin_servidor-2f7d4a)
 
-**Combate libre.** Eliges tus Pokémon y sus cuatro ataques, en combates de 1, 3 o 6 por equipo. El rival llega con un equipo al azar.
+<img src="docs/turno.gif" alt="Froslass derrota a Garchomp con Ventisca bajo una nevada y el rival saca a Delibird" width="820">
 
-Las victorias, las rachas y el récord se guardan en el navegador. Si cierras a mitad de un combate, sigue donde lo dejaste.
+</div>
+
+## 🎁 La historia
+
+Hay quien pasa la Navidad viendo películas. Este proyecto nació esos días con una idea sencilla: elegir un equipo, elegir los ataques y pelear como en los juegos de siempre.
+
+Después llegó la idea que le da nombre: ¿y si no eliges nada? Te toca un equipo al azar y, cada vez que ganas, puedes quedarte con un Pokémon del rival. Un combate más, un cambio más, y a ver cuánto aguantas.
+
+## ⚔️ Elige cómo jugar
+
+### 🔥 Racha
+
+```mermaid
+flowchart LR
+    A[Te tocan 3 Pokémon al azar] --> B{Combate}
+    B -- Ganas --> C[Cambia uno por otro del rival, o sigue igual]
+    C --> D[Tu equipo se cura]
+    D --> B
+    B -- Pierdes --> E[Tu racha pasa al historial]
+```
+
+Cada 5 victorias los rivales se vuelven más fuertes, y el primero en recordártelo es alguien que ya conoces:
+
+| 5 y 10 victorias | 15 y 20 victorias | 25, 30, 35… |
+|:---:|:---:|:---:|
+| <img src="https://play.pokemonshowdown.com/sprites/trainers/brock.png" alt="Brock"><img src="https://play.pokemonshowdown.com/sprites/trainers/misty.png" alt="Misty"><img src="https://play.pokemonshowdown.com/sprites/trainers/volkner.png" alt="Lectro"> | <img src="https://play.pokemonshowdown.com/sprites/trainers/karen.png" alt="Karen"><img src="https://play.pokemonshowdown.com/sprites/trainers/koga.png" alt="Koga"><img src="https://play.pokemonshowdown.com/sprites/trainers/flint.png" alt="Fausto"> | <img src="https://play.pokemonshowdown.com/sprites/trainers/lance.png" alt="Lance"><img src="https://play.pokemonshowdown.com/sprites/trainers/cynthia-gen4.png" alt="Cintia"><img src="https://play.pokemonshowdown.com/sprites/trainers/red.png" alt="Rojo"> |
+| **Líderes de gimnasio**<br>de Kanto, Johto y Sinnoh | **Alto Mando** | **Lance, Cintia o Rojo** |
+
+### 🎯 Combate libre
+
+Aquí mandas tú: eliges tus Pokémon y sus cuatro ataques, y peleas 1 contra 1, 3 contra 3 o 6 contra 6. El rival llega con un equipo al azar, así que nunca sabes qué te espera.
+
+## 📸 Un vistazo
 
 | | |
-|---|---|
-| ![Pantalla de inicio con los dos modos de juego](docs/inicio.png) | ![La Campeona Cintia desafía al jugador](docs/rival-famoso.png) |
-| Inicio | Rival famoso tras 25 victorias |
-| ![Ficha de Starmie con sus stats y ataques](docs/ficha.png) | ![Pantalla para cambiar un Pokémon por otro del rival](docs/intercambio.png) |
-| Ficha de cada Pokémon antes de cambiar | Intercambio tras ganar en Racha |
+|:---:|:---:|
+| ![Pantalla de inicio con los dos modos de juego](docs/inicio.png)<br>**Dos modos, un nivel: el 70** | ![La Campeona Cintia desafía al jugador](docs/rival-famoso.png)<br>**25 victorias después, esta visita** |
+| ![Ficha de Starmie con sus stats y ataques](docs/ficha.png)<br>**Mira la ficha antes de cambiar** | ![Pantalla para cambiar un Pokémon por otro del rival](docs/intercambio.png)<br>**¿Starmie por Gyarados? Tú decides** |
 
-## Instalación
+## 🎮 Juega
 
-Necesitas [Node.js](https://nodejs.org) 22.12 o superior.
+Lo más rápido es [jugar en el navegador](https://jorgeizarra.github.io/racha-70/), sin instalar nada. Tus victorias, tu récord y el combate a medias se guardan ahí mismo.
+
+Para tenerlo en tu equipo necesitas [Node.js](https://nodejs.org) 22.12 o superior y conexión a internet, porque los sprites y los gritos se cargan al jugar.
 
 ```bash
 git clone https://github.com/JorgeIzarra/racha-70.git
@@ -36,36 +73,40 @@ npm install
 npm run dev
 ```
 
-Abre `http://localhost:5183`. Hace falta conexión a internet, porque los sprites y los gritos no están incluidos en el proyecto.
+Abre `http://localhost:5183` y a combatir.
 
-| Comando | Qué hace |
-|---|---|
-| `npm run dev` | Arranca el juego en local |
-| `npm test` | Pasa todas las pruebas |
-| `npm run build` | Genera la versión para publicar en `dist/` |
-| `npm run data` | Vuelve a generar `src/data/` desde PokeAPI; solo hace falta si cambias el script |
+| Tecla | Qué hace |
+|:---:|---|
+| `1` `2` `3` `4` | Atacar |
+| `Esc` | Volver atrás |
+| `Intro` o `Espacio` | Adelantar los mensajes |
 
-### Controles
+También se juega con ratón y en el móvil.
 
-Se juega con ratón, pantalla táctil o teclado: `1` a `4` atacan, `Esc` vuelve atrás e `Intro` o `Espacio` adelantan los mensajes.
+## 📖 Las reglas
 
-## Reglas del combate
+Como en la 4.ª generación, cada ataque es de una de estas tres clases:
 
-- **Stats:** nivel 70, con 31 IV, 0 EV y naturaleza neutra.
-- **Daño:** fórmula de 4.ª generación, con ataque físico o especial según el movimiento, tipos, golpes críticos, clima, quemadura, Reflejo y Pantalla de Luz.
-- **Turnos:** prioridad, velocidad, precisión, evasión, estados, púas y rocas, sustitutos y ataques de varios turnos.
-- **Datos de la época:** tipos, stats y ataques son los de HeartGold y SoulSilver. Por eso no existe el tipo Hada y Clefairy es de tipo Normal.
-- **Rival:** elige su ataque sin ver el tuyo. Valora el daño esperado, los estados y si le conviene cambiar.
+| | Clase | Qué usa |
+|:---:|---|---|
+| <img src="docs/fisico.svg" alt=""> | **Físico** | Tu Ataque contra su Defensa |
+| <img src="docs/especial.svg" alt=""> | **Especial** | Tu Ataque Especial contra su Defensa Especial |
+| <img src="docs/estado.svg" alt=""> | **Estado** | No golpea: duerme, envenena, cura, sube stats… |
 
-### Lo que no incluye
+- **Todos al nivel 70**, con 31 IV, 0 EV y naturaleza neutra. Nadie parte con ventaja de entrenamiento.
+- **Daño de verdad:** fórmula de 4.ª generación, con tipos, golpes críticos, clima, quemaduras y pantallas.
+- **Datos de HeartGold y SoulSilver.** El tipo Hada aún no existe, y Clefairy sigue siendo de tipo Normal.
+- **Un rival que no hace trampas:** elige su ataque sin ver el tuyo.
 
-- Habilidades y objetos.
-- 82 ataques con efectos muy particulares, como Otra Vez o Canto Mortal. No aparecen en la lista de ningún Pokémon.
-- Combates entre dos jugadores.
+> [!NOTE]
+> No hay habilidades ni objetos, y faltan 82 ataques de efecto muy particular, como Otra Vez o Canto Mortal.
 
-## Cómo está hecho
+## 🔧 Por dentro
 
-React 19, TypeScript y Vite, sin servidor. El resto es código propio: los escenarios y los efectos de los ataques se dibujan por código en un `canvas`.
+<details>
+<summary><b>Cómo está organizado</b></summary>
+
+<br>
 
 ```
 scripts/build-data.mjs   Descarga PokeAPI y adapta los datos a la 4.ª generación
@@ -77,20 +118,43 @@ src/
   ui/                    Pantallas, escenarios, efectos, entrenadores y ritmo
 ```
 
-**El motor no conoce la interfaz.** `step(estado, elecciones)` devuelve el estado siguiente y la lista de lo ocurrido. El resultado se guarda antes de animarlo, y la pantalla solo reproduce esa lista. Así, recargar la página a mitad de una animación no cambia nada.
+Los escenarios y los efectos de los ataques no son imágenes: se dibujan píxel a píxel por código en un `canvas`.
 
-**La suerte está en el estado.** La semilla del azar forma parte de la partida, de modo que recargar tampoco sirve para repetir una tirada.
+</details>
 
-**PokeAPI se consulta una sola vez.** Los datos se descargan al preparar el proyecto, no al jugar.
+<details>
+<summary><b>Por qué recargar la página no te salva de una derrota</b></summary>
 
-### Pruebas
+<br>
 
-`npm test` comprueba stats y daños calculados a mano, usa uno por uno los 385 ataques que se pueden aprender, simula 2.550 combates completos y revisa las reglas de los dos modos.
+El motor no sabe nada de la pantalla. `step(estado, elecciones)` calcula el turno entero y devuelve el estado siguiente con la lista de lo ocurrido. Ese resultado se guarda **antes** de animarlo; lo que ves después es solo la repetición.
 
-## Créditos
+La semilla del azar también viaja dentro de la partida, así que repetir la jugada da el mismo resultado.
 
-- Datos, sprites y gritos: [PokeAPI](https://pokeapi.co).
-- Sprites de entrenadores: [Pokémon Showdown](https://pokemonshowdown.com).
-- Tipografía: Sofia Sans, de Lettersoup.
+</details>
 
-Proyecto de aficionado, sin ánimo de lucro y sin relación con Nintendo, Game Freak ni The Pokémon Company, que son los propietarios de Pokémon.
+<details>
+<summary><b>Comandos y pruebas</b></summary>
+
+<br>
+
+| Comando | Qué hace |
+|---|---|
+| `npm run dev` | Arranca el juego en local |
+| `npm test` | Pasa todas las pruebas |
+| `npm run build` | Genera la versión para publicar en `dist/` |
+| `npm run data` | Vuelve a generar `src/data/` desde PokeAPI |
+
+Cada cambio en `main` pasa las pruebas y se publica solo en GitHub Pages.
+
+Las pruebas comparan stats y daños con valores calculados a mano, usan uno por uno los 385 ataques que se pueden aprender y simulan 2.550 combates completos.
+
+</details>
+
+## ❤️ Créditos
+
+Creado por **[Jorge Izarra](https://github.com/JorgeIzarra)**: la idea, el modo Racha y la dirección del proyecto. Programado con la ayuda de Claude.
+
+Gracias a [PokeAPI](https://pokeapi.co) por los datos, los sprites y los gritos, a [Pokémon Showdown](https://pokemonshowdown.com) por los sprites de entrenadores y a Lettersoup por la tipografía Sofia Sans.
+
+<sub>Proyecto de aficionado, sin ánimo de lucro y sin relación con Nintendo, Game Freak ni The Pokémon Company, propietarios de Pokémon.</sub>
