@@ -29,15 +29,19 @@ export const Cls = ({ cls }: { cls: keyof typeof CLASS }) => <svg className="cls
 
 export const Icon = ({ id, name }: { id: number; name?: string }) => <img className="icon" src={icon(id)} alt={name ?? ''} title={name} width={96} height={96} loading="lazy" draggable={false} />;
 
-/** Sprite animado con los pies apoyados en su plataforma. */
+/** Descarga ya los sprites que saldrán durante el combate. */
+export const preload = (urls: string[]) => urls.forEach(u => { new Image().src = u; });
+
+/** Sprite animado con los pies apoyados en su plataforma. Necesita una `key` por Pokémon: así cada uno empieza sin tamaño ni fallos del anterior. */
 export function Fighter({ id, side, className = '', hidden = false }: { id: number; side: 0 | 1; className?: string; hidden?: boolean }) {
-  const [size, setSize] = useState<{ w: number; h: number } | null>(null), [broken, setBroken] = useState(false);
-  useEffect(() => { setSize(null); setBroken(false); }, [id]);
+  const [size, setSize] = useState<{ w: number; h: number } | null>(null), [fails, setFails] = useState(0);
   const back = side === 0, still = `${SPRITES}${back ? 'back/' : ''}${id}.png`;
+  // Si una descarga falla se alterna entre el animado y el fijo hasta que una llegue.
+  const src = (fails % 2 === 0) !== reducedMotion() ? animated(id, back) : still;
   const style = { left: `${FEET[side].x * 100}%`, bottom: `${(1 - FEET[side].y) * 100}%`, '--w': size?.w ?? 0, '--h': size?.h ?? 0 } as CSSProperties;
   return (
     <div className={`fighter side${side} ${className}`} style={style} data-hidden={hidden || !size}>
-      <img src={broken || reducedMotion() ? still : animated(id, back)} alt="" draggable={false} onError={() => setBroken(true)}
+      <img src={fails > 1 ? `${src}?${fails}` : src} alt="" draggable={false} onError={() => setTimeout(setFails, Math.min(fails * 500, 5000), fails + 1)}
         onLoad={e => setSize({ w: e.currentTarget.naturalWidth, h: e.currentTarget.naturalHeight })} />
     </div>
   );

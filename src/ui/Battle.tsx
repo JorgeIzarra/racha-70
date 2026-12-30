@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { active, isForced, legalChoices, movesOf, typesOf, type Battle as State, type Choice, type Ev, type SideId, type Status } from '../engine/battle';
 import { effectiveness, LEVEL, MOVES, TYPE_NAMES } from '../engine/data';
 import type { Run } from '../storage';
-import { CLASS, Cls, cry, Fighter, Icon, reducedMotion, Stage, Type } from './common';
+import { animated, CLASS, Cls, cry, Fighter, Icon, preload, reducedMotion, Stage, Type } from './common';
 import { Fx, TYPE_COLOR } from './fx';
 import { drain, GREET, hold, LEAVE, read, THINK } from './pace';
 import type { Trainer } from './trainers';
@@ -132,6 +132,7 @@ export function Battle({ run, status, muted, trainer, onChoice, onMute, onExit, 
     }
     if (alive.current) { setMsg(''); setBusy(false); }
   }
+  useEffect(() => { if (!reducedMotion()) preload(b.sides.flatMap((s, i) => s.team.map(m => animated(m.id, !i)))); }, []);
   useEffect(() => { alive.current = true; if (fresh) intro(); return () => { alive.current = false; skip.current(); }; }, []);
 
   // El resultado ya está guardado cuando esto empieza: aquí solo se cuenta lo ocurrido.
@@ -201,8 +202,8 @@ export function Battle({ run, status, muted, trainer, onChoice, onMute, onExit, 
     <main className="battle">
       <Stage scene={run.scene} fx={fx} className={quake ? 'quake' : ''}>
         {guest && trainer && <div className={`fighter side1 trainer ${guest}`} style={{ '--gap': trainer.gap } as React.CSSProperties}><img src={trainer.src} alt="" draggable={false} onError={() => setGuest(null)} /></div>}
-        <Fighter id={looks[1].id} side={1} className={looks[1].anim} hidden={looks[1].hidden || sent < 1} />
-        <Fighter id={looks[0].id} side={0} className={looks[0].anim} hidden={looks[0].hidden || sent < 2} />
+        <Fighter key={`foe${looks[1].index}-${looks[1].id}`} id={looks[1].id} side={1} className={looks[1].anim} hidden={looks[1].hidden || sent < 1} />
+        <Fighter key={`me${looks[0].index}-${looks[0].id}`} id={looks[0].id} side={0} className={looks[0].anim} hidden={looks[0].hidden || sent < 2} />
         <div className="hud">
           <button onClick={onExit}>Salir</button>
           <span className="hud-status">{status}</span>
