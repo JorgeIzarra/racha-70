@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { active, isForced, legalChoices, movesOf, typesOf, type Battle as State, type Choice, type Ev, type SideId, type Status } from '../engine/battle';
 import { effectiveness, LEVEL, MOVES, TYPE_NAMES } from '../engine/data';
 import type { Run } from '../storage';
-import { animated, CLASS, Cls, cry, Fighter, Icon, preload, reducedMotion, Stage, Type } from './common';
+import { animated, CLASS, Cls, cry, Fighter, Icon, preload, reducedMotion, Stage, Toggle, Type } from './common';
 import { Fx, TYPE_COLOR } from './fx';
 import { drain, GREET, hold, LEAVE, read, THINK } from './pace';
 import type { Trainer } from './trainers';
@@ -99,8 +99,8 @@ function Party({ b, can, onSwitch, onBack }: { b: State; can: (c: Choice) => boo
   );
 }
 
-export function Battle({ run, status, muted, trainer, onChoice, onMute, onExit, result }: {
-  run: Run; status: string; muted: boolean; trainer?: Trainer; onChoice: (c: Choice) => Ev[]; onMute: () => void; onExit: () => void; result: React.ReactNode;
+export function Battle({ run, status, muted, trainer, music, onChoice, onEnd, onMute, onExit, result }: {
+  run: Run; status: string; muted: boolean; trainer?: Trainer; music: React.ReactNode; onChoice: (c: Choice) => Ev[]; onEnd: () => void; onMute: () => void; onExit: () => void; result: React.ReactNode;
 }) {
   const b = run.battle, fx = useRef(new Fx());
   const [fresh] = useState(b.turn === 1 && b.phase === 'choose');
@@ -165,7 +165,7 @@ export function Battle({ run, status, muted, trainer, onChoice, onMute, onExit, 
           patch(e.side, { index: e.index, id: m.id, hp: e.hp, status: m.status, hidden: false, anim: 'enter' });
           cry(m.id, mute.current); break;
         }
-        case 'faint': patch(e.side, { anim: 'fainted', hp: 0 }); cry(team[e.side].team[out[e.side]].id, mute.current); break;
+        case 'faint': hp[e.side][out[e.side]] = 0; if (hp[e.side].every(n => n <= 0)) onEnd(); patch(e.side, { anim: 'fainted', hp: 0 }); cry(team[e.side].team[out[e.side]].id, mute.current); break;
         case 'transform': patch(e.side, { id: e.id }); break;
         case 'weather': setWeather(e.weather); break;
         case 'boost': patch(e.side, { anim: e.up ? 'up' : 'down' }); break;
@@ -182,6 +182,7 @@ export function Battle({ run, status, muted, trainer, onChoice, onMute, onExit, 
   useEffect(() => { if (!busy) { setLooks([lookOf(b, 0), lookOf(b, 1)]); setWeather(b.weather); } }, [busy, b]);
 
   const me = active(b, 0), foe = active(b, 1), legal = busy ? [] : legalChoices(b, 0), over = !busy && b.phase === 'over';
+  useEffect(() => { if (over) onEnd(); }, [over]);
   const can = (c: Choice) => legal.some(l => l.kind === c.kind && (l.kind === 'move' ? l.slot === (c as typeof l).slot : l.to === (c as typeof l).to));
   const forced = can({ kind: 'move', slot: -1 });
   const at = busy ? 'busy' : over ? 'over' : b.phase === 'replace' ? 'party' : view;
@@ -208,7 +209,7 @@ export function Battle({ run, status, muted, trainer, onChoice, onMute, onExit, 
           <button onClick={onExit}>Salir</button>
           <span className="hud-status">{status}</span>
           {weather && <span className="hud-status">{WEATHER[weather]}</span>}
-          <button onClick={onMute} aria-pressed={!muted}>{muted ? 'Activar sonido' : 'Silenciar'}</button>
+          {music}<Toggle on={!muted} onClick={onMute}>Gritos</Toggle>
         </div>
         {sent > 0 && <Plate key={`foe${looks[1].index}`} b={b} side={1} look={looks[1]} calm={!busy} />}
         {sent > 1 && <Plate key={`me${looks[0].index}`} b={b} side={0} look={looks[0]} calm={!busy} />}

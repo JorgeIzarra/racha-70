@@ -19,12 +19,12 @@ function Card({ m, name, on, onPick }: { m: Build; name: string; on: boolean; on
   );
 }
 
-export function Swap({ run, best, onNext, onExit }: { run: StreakRun; best: number; onNext: (swap: { give: number; take: number } | null) => void; onExit: () => void }) {
+export function Swap({ run, best, music, onNext, onExit }: { run: StreakRun; best: number; music: React.ReactNode; onNext: (swap: { give: number; take: number } | null) => void; onExit: () => void }) {
   const [give, setGive] = useState<number | null>(null), [take, setTake] = useState<number | null>(null);
   const ready = give !== null && take !== null;
   return (
     <main className="swap">
-      <header className="bar"><button onClick={onExit}>Salir</button><h1>{run.wins === 1 ? '1 victoria seguida' : `${run.wins} victorias seguidas`}</h1><span className="num">{run.wins >= best ? 'Récord actual' : `Récord: ${best}`}</span></header>
+      <header className="bar"><button onClick={onExit}>Salir</button><h1>{run.wins === 1 ? '1 victoria seguida' : `${run.wins} victorias seguidas`}</h1><span className="num">{run.wins >= best ? 'Récord actual' : `Récord: ${best}`}</span>{music}</header>
       <p className="lead">Puedes quedarte con un Pokémon del rival a cambio de uno tuyo. Llega con sus ataques, y todo tu equipo se cura.</p>
       <div className="swap-cols">
         <section><h2>Entregas</h2>{run.mine.map((m, i) => <Card key={i} m={m} name="give" on={give === i} onPick={() => setGive(i)} />)}</section>

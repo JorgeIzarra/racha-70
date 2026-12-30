@@ -4,7 +4,7 @@ import { advanceStreak, play, quit, startFree, startStreak, type Mode } from './
 import type { Save } from './storage';
 import { trainerFor } from './ui/trainers';
 
-const empty: Save = { free: null, streak: null, best: 0, games: [], streaks: [], draft: [], size: 3, muted: false };
+const empty: Save = { free: null, streak: null, best: 0, games: [], streaks: [], draft: [], size: 3, muted: false, music: true };
 const finish = (s: Save, mode: Mode) => {
   for (let i = 0; s[mode]!.battle.phase !== 'over'; i++) {
     if (i > 1000) throw new Error('no termina');

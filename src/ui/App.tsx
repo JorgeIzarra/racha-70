@@ -1,11 +1,12 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { Choice } from '../engine/battle';
 import { advanceStreak, play, quit, startFree, startStreak, type Mode } from '../game';
 import { load, persist, type Save } from '../storage';
 import { Battle } from './Battle';
 import { Builder } from './Builder';
-import { Fighter, Stage } from './common';
+import { Fighter, Stage, Toggle } from './common';
 import { History } from './History';
+import { setMusic, type Track } from './music';
 import { SCENES } from './scenes';
 import { Swap } from './Swap';
 import { trainerFor } from './trainers';
@@ -23,16 +24,30 @@ export function App() {
   const freeOn = free && free.battle.phase !== 'over', streakOn = streak && streak.battle.winner !== 1;
   const beaten = streak ? streak.wins - (streak.next ? 1 : 0) : 0; // rivales vencidos antes del combate en pantalla
 
+  const keyOf = (mode: Mode) => mode + save[mode]!.battle.sides[1].team.map(m => m.id) + (mode === 'streak' ? beaten : save.games.length - (freeOn ? 0 : 1));
+  // La música sigue lo que se ve: el combate avisa cuando cae el último, aunque el resultado ya esté guardado.
+  const [shown, setShown] = useState('');
+  const track = (): Track => {
+    if (screen === 'swap') return 'victoria';
+    if ((screen !== 'free' && screen !== 'streak') || !save[screen]) return 'inicio';
+    if (shown === keyOf(screen)) return save[screen].battle.winner === 0 ? 'victoria' : 'inicio';
+    const n = screen === 'streak' ? beaten : save.games.length - (freeOn ? 0 : 1);
+    return screen === 'streak' && n && n % 5 === 0 ? 'famoso' : n % 2 ? 'combate2' : 'combate';
+  };
+  const playing = save.music ? track() : null;
+  useEffect(() => setMusic(playing), [playing]);
+  const music = <Toggle on={save.music} onClick={() => commit({ ...save, music: !save.music })}>Música</Toggle>;
+
   const battle = (mode: Mode, result: React.ReactNode, status: string) => (
-    <Battle key={mode + save[mode]!.battle.sides[1].team.map(m => m.id) + (mode === 'streak' ? beaten : save.games.length - (freeOn ? 0 : 1))} run={save[mode]!} status={status} muted={save.muted} trainer={mode === 'streak' ? trainerFor(streak!.foe, beaten) : undefined}
-      onChoice={(c: Choice) => { const r = play(save, mode, c); commit(r.save); return r.events; }}
+    <Battle key={keyOf(mode)} run={save[mode]!} status={status} muted={save.muted} trainer={mode === 'streak' ? trainerFor(streak!.foe, beaten) : undefined}
+      onChoice={(c: Choice) => { const r = play(save, mode, c); commit(r.save); return r.events; }} music={music} onEnd={() => setShown(keyOf(mode))}
       onMute={() => commit({ ...save, muted: !save.muted })} onExit={() => go('home')} result={result} />
   );
 
   let view;
   if (screen === 'build') view = <Builder save={save} onBack={() => go('home')} onDraft={(draft, size) => commit({ ...save, draft, size })} onStart={team => { commit(startFree(save, team)); go('free'); }} />;
   else if (screen === 'history') view = <History save={save} onBack={() => go('home')} />;
-  else if (screen === 'swap' && streak?.next) view = <Swap key={streak.wins} run={streak} best={save.best} onExit={() => go('home')} onNext={s => { commit(advanceStreak(save, s)); go('streak'); }} />;
+  else if (screen === 'swap' && streak?.next) view = <Swap key={streak.wins} run={streak} best={save.best} music={music} onExit={() => go('home')} onNext={s => { commit(advanceStreak(save, s)); go('streak'); }} />;
   else if (screen === 'free' && free) {
     const won = free.battle.winner === 0;
     view = battle('free', <div className="result"><h2>{won ? '¡Has ganado el combate!' : 'Has perdido el combate'}</h2>
@@ -72,7 +87,7 @@ export function App() {
               : <button className={freeOn ? '' : 'primary big'} onClick={() => freeOn ? setConfirm('free') : go('build')}>{freeOn ? 'Combate nuevo' : 'Elegir equipo'}</button>}
           </div>
         </section>
-        <button className="link" onClick={() => go('history')}>Ver historial y récord</button>
+        <div className="home-foot"><button className="link" onClick={() => go('history')}>Ver historial y récord</button>{music}</div>
       </div>
     </main>
   );

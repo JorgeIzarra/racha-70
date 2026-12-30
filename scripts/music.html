@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es"><meta charset="utf-8"><title>Música de Racha 70</title>
+<!-- Abre este archivo en el navegador, descarga el WAV y pásalo a MP3:
+     ffmpeg -i combate.wav -b:a 128k src/ui/music/combate.mp3
+     Si cambias el tempo de un tema, cámbialo también en src/ui/music.ts. -->
+<body style="font: 1.1rem system-ui; padding: 2rem"><h1>Música de Racha 70</h1><p>Cada tema tarda unos segundos en generarse.</p><ul></ul>
+<script src="music.js"></script>
+<script>
+/** El tema en WAV, con medio segundo repetido a cada lado para que el bucle del juego no se corte. */
+async function wav(id) {
+  const a = await render(id), n = a.length, edge = a.sampleRate / 2, total = n + 2 * edge, v = new DataView(new ArrayBuffer(44 + total * 4));
+  const text = (at, s) => [...s].forEach((c, i) => v.setUint8(at + i, c.charCodeAt(0)));
+  text(0, 'RIFF'); v.setUint32(4, 36 + total * 4, true); text(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 2, true);
+  v.setUint32(24, a.sampleRate, true); v.setUint32(28, a.sampleRate * 4, true); v.setUint16(32, 4, true); v.setUint16(34, 16, true); text(36, 'data'); v.setUint32(40, total * 4, true);
+  const ch = [a.getChannelData(0), a.getChannelData(1)];
+  for (let i = 0; i < total; i++) for (const c of [0, 1]) v.setInt16(44 + i * 4 + c * 2, Math.max(-1, Math.min(1, ch[c][(i - edge + n) % n])) * 32767, true);
+  return new Blob([v], { type: 'audio/wav' });
+}
+for (const [id, s] of Object.entries(SONGS)) {
+  const li = document.createElement('li'), b = document.createElement('button'); b.textContent = `Generar ${id}: ${s.title}`; li.append(b); document.querySelector('ul').append(li);
+  b.onclick = async () => { b.disabled = true; const url = URL.createObjectURL(await wav(id)), p = new Audio(url), a = document.createElement('a'); p.controls = true; a.href = url; a.download = id + '.wav'; a.textContent = 'Descargar WAV'; li.replaceChildren(s.title, ' ', p, ' ', a); };
+}
+</script></body></html>

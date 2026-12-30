@@ -16,6 +16,9 @@ export function cry(id: number, muted: boolean) {
   a.play().catch(() => {}); // sin sonido el combate sigue igual
 }
 
+/** Botón de encendido y apagado; apagado se ve tachado. */
+export const Toggle = ({ on, onClick, children }: { on: boolean; onClick: () => void; children: string }) => <button className="toggle" aria-pressed={on} title={`${children}: ${on ? 'sí' : 'no'}`} onClick={onClick}>{children}</button>;
+
 export const Type = ({ type }: { type: string }) => <span className="type" style={{ background: TYPE_COLOR[type] }}>{TYPE_NAMES[type]}</span>;
 
 export const CLASS = { physical: 'Físico', special: 'Especial', status: 'Estado' };

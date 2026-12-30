@@ -53,6 +53,10 @@ Cada 5 victorias los rivales se vuelven más fuertes, y el primero en recordárt
 
 Aquí mandas tú: eliges tus Pokémon y sus cuatro ataques, y peleas 1 contra 1, 3 contra 3 o 6 contra 6. El rival llega con un equipo al azar, así que nunca sabes qué te espera.
 
+### 🎵 Música original
+
+Cinco temas de 8 bits compuestos para el juego: uno para el inicio, dos que se alternan en los combates, uno para los rivales famosos y otro que suena desde que cae el último rival hasta que decides el intercambio. El botón **Música** los apaga sin quitar los gritos.
+
 ## 📸 Un vistazo
 
 | | |
@@ -110,6 +114,7 @@ Como en la 4.ª generación, cada ataque es de una de estas tres clases:
 
 ```
 scripts/build-data.mjs   Descarga PokeAPI y adapta los datos a la 4.ª generación
+scripts/music.js         Partitura y sintetizador de la música; music.html la graba
 src/
   data/                  Pokémon, ataques y tipos ya generados
   engine/                Motor de combate, decisiones del rival y equipos al azar
@@ -154,6 +159,8 @@ Las pruebas comparan stats y daños con valores calculados a mano, usan uno por 
 ## ❤️ Créditos
 
 Creado por **[Jorge Izarra](https://github.com/JorgeIzarra)**: la idea, el modo Racha y la dirección del proyecto. Programado con la ayuda de Claude.
+
+La música es original del proyecto: está escrita nota a nota en código y no usa melodías de los juegos.
 
 Gracias a [PokeAPI](https://pokeapi.co) por los datos, los sprites y los gritos, a [Pokémon Showdown](https://pokemonshowdown.com) por los sprites de entrenadores y a Lettersoup por la tipografía Sofia Sans.
 

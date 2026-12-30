@@ -7,11 +7,11 @@ export type FreeRecord = { date: string; won: boolean; quit?: boolean; mine: num
 export type StreakRecord = { date: string; wins: number; quit?: boolean; mine: number[]; foe: number[] };
 export type Save = {
   free: Run | null; streak: StreakRun | null; best: number; games: FreeRecord[]; streaks: StreakRecord[];
-  draft: Build[]; size: 1 | 3 | 6; muted: boolean;
+  draft: Build[]; size: 1 | 3 | 6; muted: boolean; music: boolean;
 };
 
 const KEY = 'nivel70:v1';
-const EMPTY: Save = { free: null, streak: null, best: 0, games: [], streaks: [], draft: [], size: 3, muted: false };
+const EMPTY: Save = { free: null, streak: null, best: 0, games: [], streaks: [], draft: [], size: 3, muted: false, music: true };
 
 export function load(): Save {
   const raw = localStorage.getItem(KEY);
@@ -19,7 +19,7 @@ export function load(): Save {
   try {
     const s = JSON.parse(raw);
     if (!Array.isArray(s.games) || !Array.isArray(s.streaks)) throw new Error('formato');
-    return { ...EMPTY, ...s };
+    return { ...EMPTY, music: !s.muted, ...s };
   } catch {
     localStorage.setItem(KEY + ':dañado', raw); // no se pierde: queda una copia antes de empezar de cero
     return EMPTY;
