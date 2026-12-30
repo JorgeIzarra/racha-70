@@ -55,7 +55,7 @@ Aquí mandas tú: eliges tus Pokémon y sus cuatro ataques, y peleas 1 contra 1,
 
 ### 🎵 Música original
 
-Cinco temas de 8 bits compuestos para el juego: uno para el inicio, dos que se alternan en los combates, uno para los rivales famosos y otro que suena desde que cae el último rival hasta que decides el intercambio. El botón **Música** los apaga sin quitar los gritos.
+Seis temas de 8 bits compuestos para el juego: uno para el inicio, dos que se alternan en los combates, uno para los rivales famosos, otro que suena desde que cae el último rival hasta que decides el intercambio y uno breve para las derrotas. El botón **Música** los apaga sin quitar los gritos.
 
 ## 📸 Un vistazo
 

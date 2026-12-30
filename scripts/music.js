@@ -24,6 +24,10 @@ const SONGS = {
       D5:2 G5:2 B5:4 D6:6 B5:2 | E6:3 D6:3 C6:2 G5:4 E5:4 | F#5:2 A5:2 D6:4 A5:2 C6:2 B5:2 A5:2 | G5:4 B5:4 G5:4 -:4
       E5:4 G5:4 C6:6 B5:2 | A5:4 F#5:4 D5:4 F#5:4 | B5:6 A5:2 F#5:4 D5:4 | G5:4 E5:4 B5:8
       C6:4 E6:4 C6:4 G5:4 | Eb6:6 D6:2 C6:8 | B5:3 D6:3 B5:2 G5:4 B5:4 | A5:2 B5:2 C6:2 B5:2 A5:4 F#5:4` },
+  // Suena una sola vez: empieza en menor y acaba en mayor, para que apetezca volver a intentarlo.
+  derrota: { title: 'Otra vez será', bpm: 84, drums: 'none', once: true,
+    chords: 'Dm Bb A D',
+    lead: `A5:3 G5:3 F5:2 D5:8 | F5:3 E5:3 D5:2 Bb4:8 | C#5:4 E5:4 A5:4 G5:4 | F#5:4 A5:12` },
   famoso: { title: 'Alguien que ya conoces', bpm: 178, drums: 'heavy',
     chords: 'Cm Cm Ab Bb Cm Eb Fm G Ab Bb Gm Cm Ab Bb G G',
     lead: `C5:2 C5:2 G5:4 -:2 F5:2 Eb5:2 D5:2 | Eb5:6 D5:2 C5:4 G4:4 | C5:2 C5:2 Ab5:4 -:2 G5:2 F5:2 Eb5:2 | F5:6 Eb5:2 D5:4 Bb4:4
@@ -38,10 +42,10 @@ const midiOf = n => semi(n) + 12 * (+n.at(-1) + 1);
 const triad = c => { const r = semi(c); return [r, r + (c.endsWith('m') ? 3 : 4), r + 7]; };
 const bars = s => s.lead.trim().split(/\||\n/).map(b => b.trim().split(/\s+/).map(t => { const [n, d] = t.split(':'); return [n, +d]; }));
 
-/** Prepara la canción entera en un búfer que se repite sin cortes. */
+/** Prepara la canción entera en un búfer que se repite sin cortes, o que acaba apagándose si suena una sola vez. */
 async function render(id, rate = 44100) {
-  const s = SONGS[id], step = 60 / s.bpm / 4, chords = s.chords.split(' '), song = bars(s), len = chords.length * 16 * step;
-  const ctx = new OfflineAudioContext(2, Math.ceil(len * 2 * rate), rate); // dos vueltas: se usa la segunda, que ya trae el eco de la primera
+  const s = SONGS[id], step = 60 / s.bpm / 4, chords = s.chords.split(' '), song = bars(s), len = chords.length * 16 * step, laps = s.once ? 1 : 2, tail = s.once ? 1.5 : 0;
+  const ctx = new OfflineAudioContext(2, Math.ceil((len * laps + tail) * rate), rate); // dos vueltas: se usa la segunda, que ya trae el eco de la primera
   const out = new GainNode(ctx, { gain: 0.8 }), soft = new BiquadFilterNode(ctx, { type: 'lowpass', frequency: 7500 });
   soft.connect(out).connect(ctx.destination);
   const pulse = duty => { const n = 32, re = new Float32Array(n), im = new Float32Array(n); for (let k = 1; k < n; k++) re[k] = 2 / (k * Math.PI) * Math.sin(Math.PI * k * duty); return ctx.createPeriodicWave(re, im, { disableNormalization: true }); };
@@ -64,7 +68,7 @@ async function render(id, rate = 44100) {
   const kick = (t, vol) => { const o = new OscillatorNode(ctx), g = new GainNode(ctx); o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(42, t + .1); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + .15); o.connect(g).connect(mid); o.start(t); o.stop(t + .16); };
   const snare = (t, v) => hit(t, .13, v, 'bandpass', 1900), hat = (t, v) => hit(t, .035, v, 'highpass', 7000);
 
-  for (let lap = 0; lap < 2; lap++) chords.forEach((c, b) => {
+  for (let lap = 0; lap < laps; lap++) chords.forEach((c, b) => {
     const t0 = (lap * chords.length + b) * 16 * step, at = i => t0 + i * step, [r, th, fi] = triad(c), low = 36 + r, fill = b % 8 === 7;
     let i = 0;
     for (const [n, d] of song[b]) {
@@ -75,7 +79,10 @@ async function render(id, rate = 44100) {
       }
       i += d;
     }
-    if (s.drums === 'soft') {
+    if (s.drums === 'none') { // solo bajo largo y arpegio lento
+      note(low, at(0), 16 * step, 'triangle', .36, [mid]);
+      [r, fi, r + 12, th + 12, fi, r + 12, th + 12, r + 24].forEach((x, k) => note(48 + x, at(k * 2), 2.6 * step, 'eighth', .08, [k % 2 ? right : left, echo]));
+    } else if (s.drums === 'soft') {
       [[0, low, 6], [6, low, 2], [8, low + 7, 4], [12, low + 12, 4]].forEach(([k, m, d]) => note(m, at(k), d * step, 'triangle', .36, [mid]));
       [r, fi, th + 12, fi].forEach((x, k) => [0, 8].forEach(o => note(60 + x, at(o + k * 2), 2 * step, 'eighth', .075, [left])));
       kick(at(0), .4); kick(at(8), .3); [4, 12].forEach(k => snare(at(k), .11)); for (let k = 2; k < 16; k += 4) hat(at(k), .05);
@@ -99,7 +106,9 @@ async function render(id, rate = 44100) {
       if (b % 8 === 0) hit(at(0), .7, .13, 'highpass', 4000);
     }
   });
-  const all = await ctx.startRendering(), from = Math.round(len * rate), n = Math.round(len * rate), loop = new AudioBuffer({ length: n, numberOfChannels: 2, sampleRate: rate });
+  const all = await ctx.startRendering();
+  if (s.once) return all;
+  const from = Math.round(len * rate), n = Math.round(len * rate), loop = new AudioBuffer({ length: n, numberOfChannels: 2, sampleRate: rate });
   for (const ch of [0, 1]) loop.copyToChannel(all.getChannelData(ch).subarray(from, from + n), ch);
   return loop;
 }

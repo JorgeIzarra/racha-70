@@ -30,7 +30,7 @@ export function App() {
   const track = (): Track => {
     if (screen === 'swap') return 'victoria';
     if ((screen !== 'free' && screen !== 'streak') || !save[screen]) return 'inicio';
-    if (shown === keyOf(screen)) return save[screen].battle.winner === 0 ? 'victoria' : 'inicio';
+    if (shown === keyOf(screen)) return save[screen].battle.winner === 0 ? 'victoria' : 'derrota';
     const n = screen === 'streak' ? beaten : save.games.length - (freeOn ? 0 : 1);
     return screen === 'streak' && n && n % 5 === 0 ? 'famoso' : n % 2 ? 'combate2' : 'combate';
   };
