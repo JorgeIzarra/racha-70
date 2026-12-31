@@ -1,13 +1,19 @@
-import { active, effOf, expectedDamage, legalChoices, movesOf, random, speed, typesOf, type Battle, type Choice, type SideId } from './battle';
+import { active, effOf, expectedDamage, legalChoices, movesOf, random, rawStats, speed, typesOf, type Battle, type Choice, type SideId } from './battle';
 import { effectiveness, MOVES, type Move } from './data';
 
 /** Valor aproximado de un ataque de estado, en fracción de los PS del rival. */
 function statusValue(b: Battle, side: SideId, mv: Move): number {
   const foe = (1 - side) as SideId, u = active(b, side), t = active(b, foe), hp = u.hp / u.stats[0];
   const mine = b.sides[side], theirs = b.sides[foe], bench = theirs.team.filter(m => m.hp > 0).length - 1;
+  /** Repartir stats solo conviene si el rival tiene más. */
+  const split = (i: number, j: number) => Math.min(0.4, Math.max(0, (rawStats(t)[i] + rawStats(t)[j]) / (rawStats(u)[i] + rawStats(u)[j]) - 1) * 0.3);
   if (mv.cat === 'heal' || mv.key === 'rest') return hp < 0.5 ? 0.7 : 0;
   switch (mv.key) {
-    case 'splash': case 'memento': case 'baton-pass': case 'endure': return 0.02;
+    case 'splash': case 'memento': case 'baton-pass': case 'endure':
+    case 'wide-guard': case 'quick-guard': case 'telekinesis': case 'wonder-room': case 'reflect-type': return 0.02;
+    case 'guard-split': return split(2, 4);
+    case 'power-split': return split(1, 3);
+    case 'soak': return typesOf(t).join() === 'water' ? 0 : 0.1;
     case 'transform': return u.v.copy ? 0 : 1;
     case 'metronome': return 0.3;
     case 'protect': case 'detect': return u.v.protectCount ? 0 : t.status === 'toxic' || t.v.leech ? 0.35 : 0.08;
@@ -33,7 +39,7 @@ function statusValue(b: Battle, side: SideId, mv: Move): number {
   }
   if (mv.stats.length) {
     const boosts = (mv.self ? u : t).v.boosts;
-    const useful = mv.stats.reduce((n, [k, d]) => n + (Math.abs(boosts[k] + d) <= 2 ? Math.abs(d) : 0), 0);
+    const useful = mv.stats.reduce((n, [k, d]) => n + (Math.abs(boosts[k] + d) <= Math.max(2, Math.abs(d)) ? mv.self ? d : -d : 0), 0);
     return hp > 0.6 ? useful * 0.12 : 0.03;
   }
   return 0.1;
@@ -47,8 +53,8 @@ export function moveScore(b: Battle, side: SideId, mv: Move): number {
   if (/^(counter|mirror-coat|metal-burst)$/.test(mv.key)) return 0.2;
   let frac = Math.min(1, expectedDamage(b, side, mv) / t.hp);
   if (frac === 1) frac += mv.priority > 0 || speed(b, side) > speed(b, foe) ? 0.4 : 0.2;
-  if (mv.key === 'explosion' || mv.key === 'self-destruct') frac *= u.hp / u.stats[0] < 0.35 ? 0.9 : 0.4;
-  if (/hyper-beam|giga-impact|blast-burn|hydro-cannon|frenzy-plant|rock-wrecker|roar-of-time|razor-wind|solar-beam|skull-bash|sky-attack|focus-punch|^fly$|^dig$|^dive$|bounce|shadow-force/.test(mv.key)) frac *= 0.6;
+  if (/^(explosion|self-destruct|final-gambit)$/.test(mv.key)) frac *= u.hp / u.stats[0] < 0.35 ? 0.9 : 0.4;
+  if (/hyper-beam|giga-impact|blast-burn|hydro-cannon|frenzy-plant|rock-wrecker|roar-of-time|razor-wind|solar-beam|skull-bash|sky-attack|focus-punch|^fly$|^dig$|^dive$|bounce|shadow-force|freeze-shock|ice-burn|sky-drop/.test(mv.key)) frac *= 0.6;
   return frac * acc;
 }
 

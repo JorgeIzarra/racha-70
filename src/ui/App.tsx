@@ -66,7 +66,7 @@ export function App() {
       <Stage scene={cover.scene}><Fighter id={cover.duel[1]} side={1} /><Fighter id={cover.duel[0]} side={0} /></Stage>
       <div className="home-panel">
         <h1>Racha 70</h1>
-        <p>Combates por turnos con los 493 Pokémon de las cuatro primeras generaciones, todos al mismo nivel.</p>
+        <p>Combates por turnos con los 649 Pokémon de las cinco primeras generaciones, todos al mismo nivel.</p>
         <section>
           <h2>Racha</h2>
           <p>Recibes tres Pokémon al azar. Cada vez que ganas, puedes quedarte con uno del rival. {save.best ? `Tu récord: ${plural(save.best)}.` : ''}</p>

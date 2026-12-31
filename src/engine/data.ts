@@ -7,7 +7,7 @@ export type BoostKey = StatKey | 'acc' | 'eva';
 export type Species = { id: number; name: string; gen: number; types: string[]; stats: number[]; weight: number; moves: number[] };
 export type Move = {
   id: number; key: string; name: string; type: string; cls: 'physical' | 'special' | 'status';
-  power: number; acc: number | null; pp: number; priority: number; cat: string; self: boolean;
+  power: number; acc: number | null; pp: number; priority: number; cat: string; self: boolean; spread: boolean;
   ailment: string | null; ailmentChance: number; flinch: number; drain: number; heal: number; crit: number;
   hits: [number, number] | null; stats: [BoostKey, number][]; statChance: number; text: string;
 };

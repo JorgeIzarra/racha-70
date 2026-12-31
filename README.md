@@ -11,7 +11,7 @@
 
 **Tres Pokémon al azar. Un rival tras otro. ¿Hasta dónde llega tu racha?**
 
-Un simulador de combates Pokémon para el navegador, con 493 Pokémon y las reglas de la 4.ª generación.
+Un simulador de combates Pokémon para el navegador, con 649 Pokémon y las reglas de la 5.ª generación.
 
 🎄 *Proyecto de Navidad de 2026* 🎄
 
@@ -89,7 +89,7 @@ También se juega con ratón y en el móvil.
 
 ## 📖 Las reglas
 
-Como en la 4.ª generación, cada ataque es de una de estas tres clases:
+Cada ataque es de una de estas tres clases:
 
 | | Clase | Qué usa |
 |:---:|---|---|
@@ -98,12 +98,12 @@ Como en la 4.ª generación, cada ataque es de una de estas tres clases:
 | <img src="docs/estado.svg" alt=""> | **Estado** | No golpea: duerme, envenena, cura, sube stats… |
 
 - **Todos al nivel 70**, con 31 IV, 0 EV y naturaleza neutra. Nadie parte con ventaja de entrenamiento.
-- **Daño de verdad:** fórmula de 4.ª generación, con tipos, golpes críticos, clima, quemaduras y pantallas.
-- **Datos de HeartGold y SoulSilver.** El tipo Hada aún no existe, y Clefairy sigue siendo de tipo Normal.
+- **Daño de verdad:** fórmula de 5.ª generación, con tipos, golpes críticos, clima, quemaduras y pantallas.
+- **Datos de Negro 2 y Blanco 2.** Cada Pokémon conserva además los ataques que aprendía en la 4.ª generación. El tipo Hada aún no existe, y Clefairy sigue siendo de tipo Normal.
 - **Un rival que no hace trampas:** elige su ataque sin ver el tuyo.
 
 > [!NOTE]
-> No hay habilidades ni objetos, y faltan 82 ataques de efecto muy particular, como Otra Vez o Canto Mortal.
+> No hay habilidades ni objetos, y faltan 91 ataques: los que solo sirven en combates dobles y otros de efecto muy particular, como Otra Vez o Canto Mortal.
 
 ## 🔧 Por dentro
 
@@ -113,7 +113,7 @@ Como en la 4.ª generación, cada ataque es de una de estas tres clases:
 <br>
 
 ```
-scripts/build-data.mjs   Descarga PokeAPI y adapta los datos a la 4.ª generación
+scripts/build-data.mjs   Descarga PokeAPI y adapta los datos a la 5.ª generación
 scripts/music.js         Partitura y sintetizador de la música; music.html la graba
 src/
   data/                  Pokémon, ataques y tipos ya generados
@@ -152,7 +152,7 @@ La semilla del azar también viaja dentro de la partida, así que repetir la jug
 
 Cada cambio en `main` pasa las pruebas y se publica solo en GitHub Pages.
 
-Las pruebas comparan stats y daños con valores calculados a mano, usan uno por uno los 385 ataques que se pueden aprender y simulan 2.550 combates completos.
+Las pruebas comparan stats y daños con valores calculados a mano, usan uno por uno los 468 ataques que se pueden aprender y simulan 2.550 combates completos.
 
 </details>
 

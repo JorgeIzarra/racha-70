@@ -2,7 +2,7 @@ import { randInt, random, type Build } from './battle';
 import { bst, DEX, MOVES, type Species } from './data';
 
 type Rng = { seed: number };
-const CONDITIONAL = /dream-eater|focus-punch|sucker-punch|fake-out|explosion|self-destruct|counter|mirror-coat|metal-burst|endeavor/;
+const CONDITIONAL = /dream-eater|focus-punch|sucker-punch|fake-out|explosion|self-destruct|counter|mirror-coat|metal-burst|endeavor|synchronoise|final-gambit/;
 
 function shuffle<T>(rng: Rng, list: T[]): T[] {
   const a = [...list];

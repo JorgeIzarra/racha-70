@@ -65,7 +65,7 @@ export function Builder({ save, onDraft, onStart, onBack }: { save: Save; onDraf
       <div className="filters">
         <input type="search" placeholder="Nombre o número" aria-label="Buscar Pokémon" value={q} onChange={e => setQ(e.target.value)} />
         <fieldset className="segmented"><legend>Generación</legend>
-          {[0, 1, 2, 3, 4].map(g => <label key={g}><input type="radio" name="gen" checked={gen === g} onChange={() => setGen(g)} /><span>{g ? `${g}.ª` : 'Todas'}</span></label>)}
+          {[0, 1, 2, 3, 4, 5].map(g => <label key={g}><input type="radio" name="gen" checked={gen === g} onChange={() => setGen(g)} /><span>{g ? `${g}.ª` : 'Todas'}</span></label>)}
         </fieldset>
         <select aria-label="Tipo" value={type} onChange={e => setType(e.target.value)}>
           <option value="">Todos los tipos</option>

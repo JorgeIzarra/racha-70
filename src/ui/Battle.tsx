@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { active, isForced, legalChoices, movesOf, typesOf, type Battle as State, type Choice, type Ev, type SideId, type Status } from '../engine/battle';
+import { active, isForced, legalChoices, movesOf, rawStats, typesOf, type Battle as State, type Choice, type Ev, type SideId, type Status } from '../engine/battle';
 import { effectiveness, LEVEL, MOVES, TYPE_NAMES } from '../engine/data';
 import type { Run } from '../storage';
 import { animated, CLASS, Cls, cry, Fighter, Icon, preload, reducedMotion, Stage, Toggle, Type } from './common';
@@ -17,7 +17,7 @@ const WEATHER = { rain: 'Lluvia', sun: 'Sol', sand: 'Tormenta de arena', hail: '
 
 const lookOf = (b: State, s: SideId): Look => {
   const m = active(b, s);
-  return { index: b.sides[s].active, id: m.v.copy?.id ?? m.id, hp: m.hp, status: m.status, hidden: !!m.v.charging?.hidden, anim: m.hp ? '' : 'fainted' };
+  return { index: b.sides[s].active, id: m.v.copy?.id ?? m.id, hp: m.hp, status: m.status, hidden: !!(m.v.charging?.hidden || m.v.lifted), anim: m.hp ? '' : 'fainted' };
 };
 const hpColor = (q: number) => q > 0.5 ? '#2f9e5b' : q > 0.2 ? '#e0a020' : '#d2413a';
 
@@ -85,7 +85,7 @@ function Party({ b, can, onSwitch, onBack }: { b: State; can: (c: Choice) => boo
           {m.status && <span className="tag" style={{ background: STATUS[m.status][1] }}>{STATUS[m.status][0]}</span>}
           {foe.hp > 0 && <span className="takes">Recibe de {foe.name}: {typesOf(foe).map(t => `${TYPE_NAMES[t]} ${times(effectiveness(t, typesOf(m)))}`).join(', ')}</span>}
         </div>
-        <dl>{STATS.map((n, i) => <div key={n}><dt>{n}</dt><dd className="num">{i ? (m.v.copy?.stats ?? m.stats)[i] : `${m.hp} / ${m.stats[0]}`}</dd></div>)}</dl>
+        <dl>{STATS.map((n, i) => <div key={n}><dt>{n}</dt><dd className="num">{i ? rawStats(m)[i] : `${m.hp} / ${m.stats[0]}`}</dd></div>)}</dl>
         <ul>{movesOf(m).map(x => {
           const mv = MOVES[x.id];
           return <li key={x.id} style={{ borderColor: TYPE_COLOR[mv.type] }} title={mv.text}><Cls cls={mv.cls} /><strong>{mv.name}</strong><Type type={mv.type} /><span className="num">{mv.power > 0 ? `Pot. ${mv.power}` : ''}</span><span className="num">PP {x.pp}/{mv.pp}</span></li>;

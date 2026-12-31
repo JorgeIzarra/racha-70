@@ -27,7 +27,7 @@ const CLASS_ART = {
   special: <><rect x="1" y="1" width="34" height="16" rx="4" fill="#35488f" stroke="#fff" /><g fill="none" stroke="#fff" strokeWidth="1.5"><ellipse cx="18" cy="9" rx="11" ry="6" /><ellipse cx="18" cy="9" rx="6.5" ry="3.5" /></g><circle cx="18" cy="9" r="1.6" fill="#fff" /></>,
   status: <><rect x="1" y="1" width="34" height="16" rx="4" fill="#74777f" stroke="#fff" /><circle cx="18" cy="9" r="6" fill="#fff" /><path d="M18 3a6 6 0 0 1 0 12a3 3 0 0 1 0-6a3 3 0 0 0 0-6" fill="#3f424b" /></>,
 };
-/** Símbolo de físico, especial o estado, al estilo de la 4.ª generación. */
+/** Símbolo de físico, especial o estado, al estilo de los juegos de DS. */
 export const Cls = ({ cls }: { cls: keyof typeof CLASS }) => <svg className="cls" viewBox="0 0 36 18" role="img" aria-label={CLASS[cls]}><title>{CLASS[cls]}</title>{CLASS_ART[cls]}</svg>;
 
 export const Icon = ({ id, name }: { id: number; name?: string }) => <img className="icon" src={icon(id)} alt={name ?? ''} title={name} width={96} height={96} loading="lazy" draggable={false} />;
